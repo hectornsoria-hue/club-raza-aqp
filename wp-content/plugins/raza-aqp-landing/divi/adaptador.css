@@ -1,0 +1,137 @@
+/* =========================================================
+   Club Raza AQP · Adaptador para la página hecha en Divi 5
+   La página usa los estilos de la landing (landing/assets/css/styles.css).
+   Aquí solo se ajusta lo que cambia porque Divi envuelve cada pieza: la fila y
+   la columna de cada sección y el contenedor interno de textos e imágenes.
+   ========================================================= */
+
+/* Divi 5 imprime al pie "body { font-size: 14px; line-height: 1.7em }" (su tipografía
+   global): se vuelve a la de la landing con una regla más específica. */
+body.raza-divi { font-family: var(--fuente); font-size: 1.0625rem; line-height: 1.6; color: var(--tinta); }
+
+/* ---------- Envolturas de Divi ----------
+   Filas y columnas no ocupan lugar: el diseño lo dan las secciones y los grupos.
+   El interior de cada texto repite la distribución de su módulo (rejilla o fila),
+   así sus títulos y párrafos se acomodan igual que en la landing. */
+.raza-divi .et_pb_row,
+.raza-divi .et_pb_column,
+.raza-divi .et_pb_image_wrap,
+.raza-divi .et_pb_code_inner { display: contents; }
+
+.raza-divi .et_pb_text_inner {
+  display: inherit; flex-direction: inherit; flex-wrap: inherit;
+  align-items: inherit; align-content: inherit; justify-content: inherit; justify-items: inherit;
+  gap: inherit; width: 100%; min-width: 0;
+}
+/* listas de los textos sin viñetas (en la landing llevan role="list"); :where() no suma
+   especificidad, así las reglas de cada lista (márgenes, rejillas) siguen mandando */
+:where(.raza-divi .et_pb_text) :where(ul, ol) { list-style: none; padding: 0; }
+
+/* ---------- Portada: los textos entran uno tras otro ---------- */
+.js .portada__contenido > .et_pb_text_inner { animation: none; }
+.js .portada__contenido .et_pb_text_inner > * { animation: entrar .9s var(--salida) both; }
+.js .portada__contenido .et_pb_text_inner > :nth-child(2) { animation-delay: .06s; }
+.js .portada__contenido .et_pb_text_inner > :nth-child(3) { animation-delay: .12s; }
+.js .portada__contenido .et_pb_text_inner > :nth-child(4) { animation-delay: .18s; }
+.js .portada__contenido .et_pb_text_inner > :nth-child(5) { animation-delay: .24s; }
+.js .portada__contenido .et_pb_text_inner > :nth-child(6) { animation-delay: .3s; }
+
+/* ---------- Carruseles sin script (y dentro del constructor de Divi) ----------
+   El script agrega la lista de valores y las flechas; sin ellos, cada paso se ve
+   completo, uno debajo del otro y a todo el ancho. */
+html:not(.js) .valores-pasador,
+html:not(.js) .tecnicos__marco { grid-template-columns: minmax(0, 1fr); }
+html:not(.js) .valores-pasador__escena,
+html:not(.js) .tecnicos__escena { gap: 2.5rem; }
+
+/* ---------- Valores: "siguiente" es solo una flecha (pedido del club, 2026-12-03) ---------- */
+.pasador__siguiente--flecha { width: 52px; height: 52px; min-height: 52px; padding: 0; justify-content: center; }
+.pasador__siguiente--flecha .ico { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  .pasador__siguiente--flecha { justify-self: end; }
+}
+
+/* ---------- Valores: un guion en vez de "01, 02…" (pedido del club, 2026-12-04) ----------
+   Raya amarilla dibujada (no un carácter), así mide lo mismo con cualquier letra.
+   Los valores que no se ven van en tono apagado; el que se ve, en amarillo pleno. */
+.valores-pasador__opcion .valores-pasador__guion {
+  flex: none; width: 14px; height: 2px; background: var(--amarillo);
+  opacity: .5; transition: opacity .3s ease;
+}
+.valores-pasador__opcion:hover .valores-pasador__guion,
+.valores-pasador__opcion[aria-current="true"] .valores-pasador__guion { opacity: 1; }
+
+/* ---------- Lo más reciente ---------- */
+.mosaico > .et_pb_text .et_pb_text_inner { display: flex; flex-direction: column; gap: .6rem; }
+/* con foto: la etiqueta se ubica respecto de la tarjeta, no del bloque de texto */
+.mosaico--con-foto > .et_pb_text { position: static; z-index: auto; }
+.mosaico--con-foto .et_pb_text_inner > :not(.mosaico__etiqueta) { position: relative; z-index: 1; }
+.mosaico--con-foto .mosaico__etiqueta { z-index: 1; }
+
+/* ---------- Quiénes somos ---------- */
+.identidad__texto .et_pb_text_inner > p:not(.etiqueta) { color: var(--tinta-suave); }
+
+/* cifras: número arriba y texto abajo (en el HTML va primero el texto) */
+.cifra__numero {
+  font-size: clamp(3.75rem, 9vw, 7.5rem); font-weight: 800; font-stretch: 85%;
+  line-height: .85; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+.cifra__numero::after { content: ""; display: block; width: 2.25rem; height: 3px; margin-top: 1.1rem; background: var(--amarillo); }
+.cifra__texto { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.4; color: var(--tinta-suave); }
+@media (max-width: 600px) {
+  .cifra__numero { min-width: 4.2ch; font-size: 3.6rem; }
+  .cifra__numero::after { display: none; }
+}
+
+/* ---------- Horarios: lista en dos columnas (sin envolturas por fila) ---------- */
+.horario__lista { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+.horario__lista dt,
+.horario__lista dd { padding: .85rem 0; border-bottom: 1px solid rgb(255 255 255 / .12); }
+.horario__lista dd { text-align: right; }
+
+/* sede: el ícono de ubicación lo dibuja el estilo, así el texto se edita sin código */
+.horarios__sede { display: block; position: relative; padding-left: calc(1.1em + .6rem); }
+.horarios__sede::before {
+  content: ""; position: absolute; left: 0; top: .25rem; width: 1.1em; height: 1.1em;
+  background: var(--amarillo);
+  -webkit-mask: var(--icono-ubicacion) center / contain no-repeat;
+  mask: var(--icono-ubicacion) center / contain no-repeat;
+}
+
+/* ---------- Logros ---------- */
+.logro__foto { overflow: hidden; }
+.logro__foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--encuadre, 50% 50%); }
+.logro__texto .et_pb_text_inner > p:not(.etiqueta) { max-width: 46ch; font-size: 1.08rem; color: var(--tinta-suave); }
+
+/* el editor de texto de Divi puede cambiar <b> por <strong> al editar: los números
+   de "Convocados" se ven igual con cualquiera de los dos */
+.convocados__lista strong { font-size: 3.25rem; font-weight: 800; line-height: .8; letter-spacing: -.04em; color: var(--amarillo); }
+
+/* ---------- Síguenos ---------- */
+.siguenos__redes a::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; background: currentColor;
+  -webkit-mask: var(--icono) center / contain no-repeat;
+  mask: var(--icono) center / contain no-repeat;
+}
+.red--instagram { --icono: var(--icono-instagram); }
+.red--tiktok { --icono: var(--icono-tiktok); }
+.siguenos__fotos > .et_pb_image { position: relative; min-width: 0; overflow: hidden; }
+.siguenos__fotos img { object-position: var(--encuadre, 50% 50%); }
+
+/* ---------- Contacto: datos en dos columnas (sin envolturas por fila) ---------- */
+.datos { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1rem; }
+.datos dt,
+.datos dd { padding: .9rem 0; border-bottom: 1px solid var(--linea-oscura); }
+.datos dt { padding-top: 1.1rem; }
+.datos dt:first-of-type,
+.datos dt:first-of-type + dd { border-top: 1px solid var(--linea-oscura); }
+@media (max-width: 640px) {
+  .datos { grid-template-columns: 6.5rem minmax(0, 1fr); }
+}
+
+/* ---------- Íconos de línea (mismos trazos que los del sprite) ---------- */
+:root {
+  --icono-ubicacion: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+  --icono-instagram: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5'/%3E%3Cpath d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01'/%3E%3C/svg%3E");
+  --icono-tiktok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3v11.5A3.5 3.5 0 1 1 10.5 11'/%3E%3Cpath d='M14 3c.6 2.8 2.4 4.6 5.5 4.8'/%3E%3C/svg%3E");
+}

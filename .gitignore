@@ -1,0 +1,25 @@
+# SO
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temporales y logs
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Entorno y secretos
+.env
+.env.*
+
+# Dependencias
+node_modules/
